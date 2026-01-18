@@ -1,0 +1,84 @@
+The vite.config.js is a configuration file that instructs Vite on how to run the application. Because we have a React application, you'll see the React plugin imported inside:
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [react()],
+})
+When you run the npm run dev command, Vite will look into this file to know how to run the program.
+
+The package.json file stores the information about the project, including the packages required to run the project without any issues. The package-lock.json file keeps track of the installed package versions.
+
+The .eslintrc.cjs file contains ESLint rules. ESLint is a code analysis tool that can identify problematic code in your project without needing to run the project. It will report any errors and warnings in VSCode.
+
+The index.html file is a static HTML document that's going to be used when running the React application, and the README.md file contains an introduction to the project.
+
+You don't need to modify any of these files. Instead, let's go to the src/ folder where the React application code is written.
+
+src
+├── App.css
+├── App.jsx
+├── assets
+│   └── react.svg
+├── index.css
+└── main.jsx
+First, the App.css file contains the CSS rules applied to the App.jsx file, which is the main React application code.
+
+The assets/ folder contains the assets required for this project. In this case, it's the React icon, which you had seen in the browser.
+
+The index.css file is the root CSS file applied globally to the application, and the main.jsx file is the root file that access the index.html file to render the React application. Here's the content of main.jsx file:
+
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+Here, you can see that the ReactDOM library creates a root at the <div> element that contains the root ID, then renders the whole React application to that element.
+
+You can open the App.jsx file to view the React code:
+
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+
+function App() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <>
+      <div>
+        <a href="https://vitejs.dev" target="_blank">
+          <img src={viteLogo} className="logo" alt="Vite logo" />
+        </a>
+        <a href="https://react.dev" target="_blank">
+          <img src={reactLogo} className="logo react" alt="React logo" />
+        </a>
+      </div>
+      <h1>Vite + React</h1>
+      <div className="card">
+        <button onClick={() => setCount((count) => count + 1)}>
+          count is {count}
+        </button>
+        <p>
+          Edit <code>src/App.jsx</code> and save to test HMR
+        </p>
+      </div>
+      <p className="read-the-docs">
+        Click on the Vite and React logos to learn more
+      </p>
+    </>
+  )
+}
+
+export default App
+In this file, a single component named App is defined. The Vite and React logos are rendered with a link to the respective library, and there's a counter button that will increment the counter by 1 when you click on it.
+
+This file is where we will be exploring the fundamentals of React. Let's delete everything in this file, and write a simple App component that renders a <h1> element:
